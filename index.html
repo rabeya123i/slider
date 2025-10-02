@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Slider with Dots</title>
+  <style>
+    body {text-align:center; font-family: Arial, sans-serif;}
+    img {
+      width: 80%;
+      height: 300px;
+      border-radius: 10px;
+    }
+    .dots {
+      margin-top: 10px;
+    }
+    .dot {
+      height: 15px;
+      width: 15px;
+      margin: 0 5px;
+      background-color: #bbb;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .active {
+      background-color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<h2> Image Slider</h2>
+
+<img id="slider" src="https://picsum.photos/id/1015/800/400">
+
+<div class="dots">
+  <span class="dot active"></span>
+  <span class="dot"></span>
+  <span class="dot"></span>
+</div>
+
+<script>
+  let images = [
+    "https://picsum.photos/id/1015/800/400",
+    "https://picsum.photos/id/1016/800/400",
+    "https://picsum.photos/id/1018/800/400"
+  ];
+  let i = 0;
+  let dots = document.getElementsByClassName("dot");
+
+  function changeImage(){
+    i++;
+    if(i >= images.length){ i = 0; }
+    document.getElementById("slider").src = images[i];
+
+    // dots active karna
+    for(let j=0; j<dots.length; j++){
+      dots[j].classList.remove("active");
+    }
+    dots[i].classList.add("active");
+  }
+
+  setInterval(changeImage, 3000); // har 3 second me change
+</script>
+
+</body>
+</html>
